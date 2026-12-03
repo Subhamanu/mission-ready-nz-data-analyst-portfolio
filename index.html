@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subhashree Chandrakasan | Data Analyst Portfolio</title>
+<meta name="description" content="Data analyst portfolio by Subhashree Chandrakasan: Python, SQL, Power BI and Excel projects with key findings and recommendations.">
+<meta property="og:title" content="Subhashree Chandrakasan | Data Analyst Portfolio">
+<meta property="og:description" content="Python, SQL, Power BI and Excel projects, each with the question, the approach, the findings and the recommendation.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #17202a;
+    --muted: #55606c;
+    --line: #dde2e8;
+    --accent: #0b6e6e;
+    --accent-ink: #ffffff;
+    --accent-soft: #e2f1f1;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 16px rgba(16, 24, 40, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1418;
+      --surface: #161d23;
+      --ink: #e8edf2;
+      --muted: #a2adb8;
+      --line: #27323b;
+      --accent: #4fc3c3;
+      --accent-ink: #062a2a;
+      --accent-soft: #14302f;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header.hero { padding: 56px 0 28px; }
+  .eyebrow { color: var(--accent); font-weight: 650; letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; margin: 0 0 8px; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.02em; }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin: 0 0 22px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 999px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn:hover { border-color: var(--accent); }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .stats li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 18px; min-width: 130px; }
+  .stats strong { display: block; font-size: 1.6rem; line-height: 1.1; }
+  .stats span { color: var(--muted); font-size: .88rem; }
+
+  /* Filter */
+  nav.filter { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); margin-top: 24px; }
+  .filter-inner { display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px; max-width: 1040px; margin: 0 auto; }
+  .chip {
+    flex: none; cursor: pointer; font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  }
+  .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+  /* Sections */
+  main { padding: 28px 0 60px; }
+  section.tech { margin-bottom: 44px; scroll-margin-top: 70px; }
+  .tech-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .tech-head h2 { margin: 0; font-size: 1.7rem; letter-spacing: -.01em; }
+  .tech-head .count { color: var(--muted); font-size: .9rem; }
+  .tech-blurb { color: var(--muted); margin: 0 0 18px; max-width: 720px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
+
+  article.card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+  }
+  article.card.wide { grid-column: 1 / -1; }
+  .card h3 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+  .question { color: var(--muted); margin: 0; font-style: italic; }
+  .card h4 { margin: 8px 0 2px; font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+  .card p { margin: 0; }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card li { margin: 3px 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+  .tags li { margin: 0; background: var(--accent-soft); color: var(--accent); font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .badge { align-self: flex-start; font-size: .75rem; font-weight: 650; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
+  .card-links a {
+    text-decoration: none; font-weight: 600; font-size: .92rem; padding: 7px 14px; border-radius: 8px;
+    border: 1px solid var(--line); color: var(--accent);
+  }
+  .card-links a:hover { background: var(--accent-soft); border-color: var(--accent); }
+  figure { margin: 6px 0 0; }
+  figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+  .two-col { display: grid; gap: 22px; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .two-col { grid-template-columns: 1fr 1.1fr; align-items: start; } }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: .92rem; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Data Analyst · New Zealand</p>
+    <h1>Subhashree Chandrakasan</h1>
+    <p class="lede">I turn raw data into clear answers. Every project below follows the same path: the business question, how I approached it, what I found, and what I'd recommend.</p>
+    <div class="links">
+      <a class="btn primary" href="https://www.linkedin.com/in/subhashree-chandrakasan-54aa3912b">LinkedIn</a>
+      <a class="btn" href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio">All code and files on GitHub</a>
+    </div>
+    <ul class="stats" aria-label="Portfolio at a glance">
+      <li><strong>9</strong><span>projects</span></li>
+      <li><strong>4</strong><span>tools: Python, SQL, Power BI, Excel</span></li>
+      <li><strong>Mission Ready NZ</strong><span>Data Analyst course</span></li>
+    </ul>
+  </div>
+</header>
+
+<nav class="filter" aria-label="Filter projects by technology">
+  <div class="filter-inner" id="filters">
+    <button class="chip" data-filter="all" aria-pressed="true">All</button>
+    <button class="chip" data-filter="python" aria-pressed="false">Python</button>
+    <button class="chip" data-filter="sql" aria-pressed="false">SQL</button>
+    <button class="chip" data-filter="powerbi" aria-pressed="false">Power BI</button>
+    <button class="chip" data-filter="excel" aria-pressed="false">Excel</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- PYTHON -->
+  <section class="tech" id="python" data-tech="python" aria-labelledby="python-h">
+    <div class="tech-head"><h2 id="python-h">Python</h2><span class="count">4 projects</span></div>
+    <p class="tech-blurb">Data cleaning, exploration and visualisation with pandas, Matplotlib and Seaborn, plus a machine-learning comparison.</p>
+    <div class="grid">
+
+      <article class="card">
+        <span class="badge">Team project (3 people)</span>
+        <h3>Predicting house prices with machine learning</h3>
+        <p class="question">Which features drive house prices, and can a model predict them?</p>
+        <h4>Approach</h4>
+        <p>Explored a housing dataset (size, bedrooms, bathrooms, floors, garage, location score, distance to centre), then compared Multiple Linear Regression with a Random Forest.</p>
+        <h4>Key findings</h4>
+        <ul>
+          <li>Most houses sell between <strong>$500K and $700K</strong>.</li>
+          <li>Floor area raises price, but <strong>isn't the only driver</strong>: some small houses still sell high.</li>
+          <li>Linear regression edged out Random Forest: RMSE <strong>68,386 vs 69,677</strong> (Random Forest R² about 0.63).</li>
+        </ul>
+        <h4>Recommendation</h4>
+        <p>Add feature selection, check multicollinearity, handle outliers, and tune the Random Forest.</p>
+        <ul class="tags"><li>pandas</li><li>scikit-learn</li><li>Regression</li><li>Random Forest</li><li>Azure</li></ul>
+        <div class="card-links"><a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio#python-predicting-house-prices-with-machine-learning-team-project">Read the write-up</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Sales data exploratory analysis</h3>
+        <p class="question">What patterns and outliers are in an online retailer's sales data?</p>
+        <h4>Approach</h4>
+        <p>Loaded three Excel sheets into pandas, merged sales, invoice and product tables, then explored with scatter plots, a histogram, a line chart, a correlation heatmap and pivot tables.</p>
+        <h4>Key findings</h4>
+        <ul>
+          <li><strong>83,277</strong> sales rows; typical order is small (median quantity 6).</li>
+          <li><strong>One extreme outlier</strong> (74,215 units, about $77K) distorts the averages, so I flagged it for follow-up.</li>
+          <li>Quantity and sales correlate at <strong>0.98</strong>.</li>
+        </ul>
+        <ul class="tags"><li>pandas</li><li>Matplotlib</li><li>Seaborn</li><li>EDA</li><li>Outlier detection</li></ul>
+        <div class="card-links"><a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio/blob/main/Python/Mission-3/Mission-3-EDA-Sales-Dataset.ipynb">View notebook</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Exploring and cleaning employee data</h3>
+        <p class="question">How do you explore, transform and summarise a new dataset?</p>
+        <h4>Approach</h4>
+        <p>Checked for missing values, created and renamed columns, sorted and filtered records, and calculated average salary by department using group-by.</p>
+        <ul class="tags"><li>pandas</li><li>Data cleaning</li><li>GroupBy</li></ul>
+        <div class="card-links"><a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio/blob/main/Python/Mission-2/Mission-2-Exploring-Data-with-Pandas.ipynb">View notebook</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Python fundamentals</h3>
+        <p class="question">Can I write clear, reusable Python?</p>
+        <h4>Approach</h4>
+        <p>Worked with tuples, sets and dictionaries, wrote conditionals, and built reusable functions.</p>
+        <ul class="tags"><li>Data structures</li><li>Functions</li></ul>
+        <div class="card-links"><a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio/blob/main/Python/Mission-1/Mission-1-Data-Structures-and-Functions.ipynb">View notebook</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SQL -->
+  <section class="tech" id="sql" data-tech="sql" aria-labelledby="sql-h">
+    <div class="tech-head"><h2 id="sql-h">SQL</h2><span class="count">2 projects</span></div>
+    <p class="tech-blurb">Joins, aggregation, window functions and safe data cleaning in MySQL.</p>
+    <div class="grid">
+
+      <article class="card wide">
+        <h3>Gaming revenue and review analysis</h3>
+        <p class="question">Where should a game developer and publisher focus future development, pricing and publishing strategy?</p>
+        <h4>Approach</h4>
+        <p>Fixed inconsistent genre labels, then joined three tables (game descriptions, revenue, reviews) with <code>INNER JOIN</code> and <code>LEFT JOIN</code>. Used <code>CASE</code> for price bands and <code>RANK()</code> to rank games within each genre.</p>
+        <h4>Key findings</h4>
+        <ul>
+          <li><strong>Counter-Strike earned about 407M</strong>, nearly four times the next game (PUBG, about 106M).</li>
+          <li><strong>Action is the top genre</strong> at about 1.26B, versus 184M for Simulation.</li>
+          <li><strong>Valve leads publishers</strong> with about 605M.</li>
+          <li>Pricier doesn't mean more revenue: the <strong>$15-$24 band earned the most</strong> (about 708M), ahead of $35+.</li>
+          <li>Some review percentages came out above 100%, so I <strong>flagged the data</strong> for the owner instead of reporting it as fact.</li>
+        </ul>
+        <h4>Recommendation</h4>
+        <p>Study what makes the top games and the Action genre succeed, and price new releases in the $15-$24 range.</p>
+        <ul class="tags"><li>MySQL</li><li>Joins</li><li>Window functions</li><li>CASE</li><li>Data cleaning</li></ul>
+        <div class="card-links">
+          <a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio/blob/main/Mission-4/M4.pdf">Full report (PDF)</a>
+          <a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio/blob/main/Mission-4/SQL-%20Query1.sql">SQL queries</a>
+          <a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio/blob/main/Mission-4/Mission%204%20Report.docx">Report (Word)</a>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <h3>Job listings explorer</h3>
+        <p class="question">What do salaries and roles look like in data science job listings, and how do you clean records safely?</p>
+        <h4>Approach</h4>
+        <p>Wrote queries to filter by title, experience, employment type, location and company size, calculated average salary by job title, and used <code>UPDATE</code> and <code>DELETE</code> statements to fix inconsistent records.</p>
+        <h4>Key findings</h4>
+        <ul>
+          <li>Data Analysts average about <strong>110K USD</strong>, versus about <strong>157K</strong> for Data Scientists and about <strong>185K</strong> for Machine Learning Engineers.</li>
+          <li>Leadership roles paid the most (Head of Data about 211K).</li>
+          <li>A check for missing or "Unknown" titles found <strong>none</strong>; the salary clean-up removed 833 records.</li>
+        </ul>
+        <ul class="tags"><li>MySQL</li><li>Aggregation</li><li>UPDATE / DELETE</li></ul>
+        <div class="card-links"><a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio/blob/main/Mission-3/M3%20-%20Question%20Sheet.xlsx">Queries and results (Excel)</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- POWER BI -->
+  <section class="tech" id="powerbi" data-tech="powerbi" aria-labelledby="powerbi-h">
+    <div class="tech-head"><h2 id="powerbi-h">Power BI</h2><span class="count">1 project</span></div>
+    <p class="tech-blurb">Interactive dashboards with DAX measures, built to answer business questions at a glance.</p>
+    <div class="grid">
+
+      <article class="card wide">
+        <h3>Sales performance dashboard</h3>
+        <p class="question">Where, when and in which categories do sales perform best, and how do two datasets compare?</p>
+        <div class="two-col">
+          <div>
+            <h4>Approach</h4>
+            <p>Built an interactive dashboard on a secondary Amazon sales dataset with sales by category, market, country, city and month, plus ship-mode and category filters. Wrote DAX measures and compared the results against the primary dataset.</p>
+            <h4>Key findings</h4>
+            <ul>
+              <li>Sales <strong>fluctuate month to month</strong> in both datasets, so peaks can be planned for.</li>
+              <li>Sales <strong>vary by country and location</strong>; the US and UK are the biggest spenders.</li>
+              <li><strong>Technology</strong> is strong in the secondary data but absent from the primary data.</li>
+            </ul>
+            <h4>Recommendation</h4>
+            <p>Plan stock and marketing around high-sales months, focus on top products and markets, and investigate weak months and locations.</p>
+            <ul class="tags"><li>Power BI</li><li>DAX</li><li>Dashboard design</li><li>Data comparison</li></ul>
+          </div>
+          <figure>
+            <img src="images/mission-6-dashboard.png" alt="Power BI Amazon Sales Dashboard showing total profit, total sales, quantity and shipping cost, plus sales by ship mode, top countries, a world map, sales by category, market, city and month.">
+            <figcaption>The Power BI dashboard (screenshot).</figcaption>
+          </figure>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio/blob/main/Mission-6/Mission_6_Report_300926.pdf">Report (PDF)</a>
+          <a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio/blob/main/Mission-6/Mission_6_Report_300926.pptx">Slides</a>
+          <a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio/blob/main/Mission-6/Power%20BI%20Mission6_290926.pbix">Power BI file</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- EXCEL -->
+  <section class="tech" id="excel" data-tech="excel" aria-labelledby="excel-h">
+    <div class="tech-head"><h2 id="excel-h">Excel and Power Query</h2><span class="count">2 projects</span></div>
+    <p class="tech-blurb">Cleaning, pivot tables, lookups and formulas on realistic business data.</p>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Supermarket sales analysis</h3>
+        <p class="question">What do 1,000 transactions say about products, profit and customer types?</p>
+        <h4>Approach</h4>
+        <p>Standardised dates, flagged blanks and nulls, added derived columns, then used pivot tables and formulas to answer ten business questions.</p>
+        <h4>Key findings</h4>
+        <ul>
+          <li>Total sales about <strong>323K</strong>, estimated gross profit about <strong>57K</strong>.</li>
+          <li><strong>Food and beverages</strong> led revenue (about 56.1K), though all six lines are close.</li>
+          <li>Members and normal customers split almost evenly; members spent slightly more per transaction (<strong>328 vs 318</strong>).</li>
+          <li>Members favour food, health, home and sports; normal customers favour electronics and fashion.</li>
+        </ul>
+        <h4>Recommendation</h4>
+        <p>Promote electronics and fashion to members, and food, health, home and sports to normal customers.</p>
+        <ul class="tags"><li>Pivot tables</li><li>Formulas</li><li>Data cleaning</li></ul>
+        <div class="card-links"><a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio/blob/main/Mission-1/Mission1%20Question%20Sheet.xlsx">Workbook</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Airline social media engagement</h3>
+        <p class="question">When and how do customers engage with airlines online, and which posts matter most?</p>
+        <h4>Approach</h4>
+        <p>Analysed about 27,000 posts and replies from four airlines using Power Query, pivot tables, <code>VLOOKUP</code>, <code>SUMIF</code> and <code>SUMPRODUCT</code>, with conditional formatting and charts.</p>
+        <h4>Key findings</h4>
+        <ul>
+          <li><strong>Monday is busiest</strong> (about 17.9% of posts), Saturday quietest (about 9.3%).</li>
+          <li>The peak hour is <strong>Monday at 2am</strong> (464 posts).</li>
+          <li>Night-time posts had the most "High" influence posts (<strong>8,492</strong>).</li>
+          <li>Found <strong>23 duplicated post IDs</strong> after cleaning the IDs.</li>
+        </ul>
+        <ul class="tags"><li>Power Query</li><li>VLOOKUP</li><li>Pivot tables</li><li>Conditional formatting</li></ul>
+        <div class="card-links"><a href="https://github.com/Subhamanu/mission-ready-nz-data-analyst-portfolio/blob/main/Mission-2/M2%20-%20Question%20Sheet.xlsx">Workbook</a></div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built from projects completed during the Mission Ready NZ Data Analyst course. Open to data analyst roles in New Zealand.
+    <a href="https://www.linkedin.com/in/subhashree-chandrakasan-54aa3912b">Connect on LinkedIn</a> ·
+    <a href="https://github.com/Subhamanu">GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('#filters .chip');
+    var sections = document.querySelectorAll('section.tech');
+    function apply(filter) {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === filter)); });
+      sections.forEach(function (s) { s.hidden = !(filter === 'all' || s.dataset.tech === filter); });
+      if (filter !== 'all') { history.replaceState(null, '', '#' + filter); } else { history.replaceState(null, '', location.pathname); }
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.filter); }); });
+    var start = location.hash.replace('#', '');
+    if (['python', 'sql', 'powerbi', 'excel'].indexOf(start) !== -1) { apply(start); }
+  })();
+</script>
+</body>
+</html>
