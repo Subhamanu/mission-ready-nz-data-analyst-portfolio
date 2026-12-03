@@ -1,8 +1,10 @@
 # Data Analyst Portfolio | Mission Ready NZ
 
 **Turning raw data into clear business decisions.**
-Six hands-on analysis projects from the **Mission Ready NZ Data Analyst course**, taking real-world style datasets from messy spreadsheets to SQL queries to an interactive Power BI dashboard.
+Hands-on analysis projects from the **Mission Ready NZ Data Analyst course**, taking real-world style datasets from messy spreadsheets to SQL queries, an interactive Power BI dashboard, and Python (pandas, visualisation and machine learning).
 
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
 ![Excel](https://img.shields.io/badge/Excel-217346?logo=microsoftexcel&logoColor=white)
 ![Power Query](https://img.shields.io/badge/Power%20Query-217346)
 ![SQL](https://img.shields.io/badge/SQL-MySQL-4479A1?logo=mysql&logoColor=white)
@@ -48,7 +50,44 @@ Six hands-on analysis projects from the **Mission Ready NZ Data Analyst course**
 
 ---
 
+---
+
+### Python: Predicting house prices with machine learning (team project)
+**The question:** Which features drive house prices, and can a model predict them accurately?
+
+**What I did:** In a team of three, we connected to Azure data, explored a housing dataset (square footage, bedrooms, bathrooms, floors, garage size, location score, distance to centre), and compared two models: Multiple Linear Regression and a Random Forest. Each of us owned part of the notebook, then we reviewed and combined it together.
+
+**Key findings**
+- Most houses sell between **$500K and $700K**, with fewer at either extreme.
+- **Square footage has a positive relationship with price**, but it isn't the only driver. Some smaller houses still sell high.
+- **Multiple Linear Regression slightly beat Random Forest**: RMSE of about **68,386** versus about **69,677** (Random Forest R² of about 0.63).
+- Suggested next steps: feature selection, multicollinearity checks, handling outliers, and hyperparameter tuning for the Random Forest.
+
+*(The notebook is a Microsoft Fabric export; the full page is not included here because it contains session data. Findings are taken from the notebook's written conclusions.)*
+
+---
+
+### Python: Sales data EDA (pandas, Matplotlib, Seaborn)
+**The question:** What patterns and outliers are in an online retailer's sales data?
+
+**What I did:** Loaded three Excel sheets (sales, invoices, products) into pandas, built a Sales column, merged the tables, and ran summary statistics. Used scatter plots, a histogram, a line chart and a correlation heatmap, plus group-by and pivot tables by country and product category.
+
+**Key findings**
+- The dataset has **83,277 sales rows**. Typical orders are small (median quantity 6, median sale about 12.50).
+- **One extreme outlier** (a single order of 74,215 units worth about 77K) stretches the averages. I flagged it for investigation instead of treating it as normal.
+- **Quantity and sales are almost perfectly correlated (0.98).**
+- Sales fluctuate between 2016 and 2017.
+
+[Notebook](Python/Mission-3/Mission-3-EDA-Sales-Dataset.ipynb)
+
+---
+
 ## More projects
+
+### Python fundamentals and pandas basics
+- **Mission 1:** Core data structures (tuples, sets, dictionaries), conditionals and writing functions. [Notebook](Python/Mission-1/Mission-1-Data-Structures-and-Functions.ipynb)
+- **Mission 2:** Pandas on an employee dataset: missing values, new and renamed columns, sorting, filtering and group-by aggregation. [Notebook](Python/Mission-2/Mission-2-Exploring-Data-with-Pandas.ipynb)
+
 
 ### Mission 1: Supermarket sales analysis (Excel)
 **The question:** What do 1,000 supermarket transactions say about product performance, profit, and how members and normal customers buy?
@@ -100,8 +139,9 @@ Six hands-on analysis projects from the **Mission Ready NZ Data Analyst course**
 | Area | Skills |
 |---|---|
 | Data cleaning | Standardising formats, fixing inconsistent labels, handling nulls, spotting suspicious values |
-| Analysis | Aggregation, joins, window functions, ranking, segmentation, trend analysis |
-| Visualisation | Power BI dashboards, Excel charts, conditional formatting |
+| Analysis | Aggregation, joins, window functions, ranking, segmentation, trend analysis, correlation |
+| Python | pandas, Matplotlib, Seaborn, regression modelling (scikit-learn), notebooks |
+| Visualisation | Power BI dashboards, Excel charts, Matplotlib and Seaborn charts, conditional formatting |
 | Communication | Findings, limitations and recommendations written for a business audience |
 
 ## About me
